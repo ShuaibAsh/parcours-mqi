@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parcours MQI en français</title>
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* SUBJECT  le parcours de formation des membres de MQI France, lu surtout sur téléphone
+   COLOUR   nuit #0f1e3d (le bleu de minhaj.fr), blanc, brume #eef2f7, or #b8913a pour l'action,
+            vert #129a48 et rouge #d7262e du globe, réservés à la progression et aux erreurs
+   TYPE     Plus Jakarta Sans pour l'interface et les titres, Literata pour la lecture longue
+   IDEA     un chemin : l'accueil est la carte du parcours, une ligne verticale qui relie neuf étapes ;
+            le lecteur est une page de livre, calme, sans cadres ni cartes */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0b1426);--mist:light-dark(#eef2f7,#121e36);--ink:light-dark(#0f1e3d,#e6ebf5);--soft:light-dark(#55627a,#9fabc2);
+ --line:light-dark(#dde3ec,#22314f);--night:#0f1e3d;--night2:#0a1630;--gold:light-dark(#9a7425,#d9b462);--goldb:#c9a24a;
+ --green:light-dark(#11843f,#3cc06f);--red:light-dark(#c0242b,#ff6b6b);--fs:19px;
+ --sans:"Plus Jakarta Sans",system-ui,sans-serif;--serif:Literata,Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--goldb);outline-offset:3px}
+h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.02em;text-wrap:balance;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,18px)}
+
+/* en-tête */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;white-space:nowrap}
+.brand img{width:40px;height:40px}
+.brand b{display:block;font-weight:800;font-size:17px;letter-spacing:-.01em;line-height:1.1}
+.brand span{display:block;font-size:12.5px;color:var(--soft);line-height:1.2}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{padding:9px 12px;border-radius:6px;text-decoration:none;font-weight:600;font-size:15px;color:var(--soft)}
+.nav a:hover{color:var(--ink);background:var(--mist)}
+.search input{width:min(28vw,260px);height:42px;border-radius:6px;border:1px solid var(--line);background:var(--mist);padding:0 14px;font-size:15px}
+.search input::placeholder{color:var(--soft)}
+
+/* accueil */
+.hero{background:var(--night);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(40px,7vw,96px)}
+.hero h1{font-size:clamp(38px,6.2vw,76px);line-height:.98;letter-spacing:-.035em;max-width:13ch}
+.hero p{font-size:clamp(17px,1.6vw,19px);line-height:1.6;color:#c6cfe0;max-width:52ch;margin:22px 0 30px}
+.seal{width:clamp(150px,22vw,260px);aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 10px #ffffff12,0 0 0 22px #ffffff08}
+.seal img{width:72%}
+.cta{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.or{background:var(--goldb);border-color:var(--goldb);color:#14110a}
+.btn.or:hover{background:#d8b257;border-color:#d8b257}
+.hero .count{color:#c6cfe0;font-size:15px}
+.hero .count strong{color:#fff}
+
+.sec{padding:clamp(48px,7vw,96px) 0}
+.sec.mist{background:var(--mist)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 48px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.head h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05}
+.head p{margin:0;color:var(--soft);font-size:17px;max-width:56ch}
+
+/* le chemin */
+.path{list-style:none;margin:0;padding:0;position:relative}
+.path:before{content:"";position:absolute;left:27px;top:28px;bottom:28px;width:2px;background:var(--line)}
+.stop a{display:grid;grid-template-columns:56px minmax(0,1fr) 190px;gap:0 28px;padding:22px 0;text-decoration:none;border-bottom:1px solid var(--line)}
+.stop:last-child a{border-bottom:0}
+.dot{position:relative;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:17px;background:var(--bg);border:2px solid var(--line);color:var(--soft)}
+.dot svg{position:absolute;inset:-2px;width:56px;height:56px;transform:rotate(-90deg)}
+.dot circle{fill:none;stroke:var(--green);stroke-width:2.5;stroke-linecap:round}
+.stop.now .dot{border-color:var(--night);background:var(--night);color:#fff}
+.stop.full .dot{border-color:var(--green);background:var(--green);color:#fff}
+.stop .t{font-size:clamp(20px,2.2vw,25px);font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:4px 0 6px}
+.stop .k{font-size:13.5px;font-weight:700;color:var(--gold)}
+.stop p{margin:0;color:var(--soft);font-size:15.5px;max-width:62ch}
+.stop .side2{align-self:center;font-size:14px;color:var(--soft);text-align:right}
+.stop .side2 strong{display:block;color:var(--ink);font-size:15px}
+.stop a:hover .t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.meter{height:4px;border-radius:2px;background:var(--line);margin-top:8px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--green)}
+
+/* vidéos */
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:28px}
+.vc{text-decoration:none;display:block}
+.vc .th{position:relative;aspect-ratio:16/9;border-radius:8px;background:var(--night);overflow:hidden;display:grid;place-items:center}
+.vc .th img{position:absolute;right:-12%;bottom:-24%;width:62%;opacity:.12}
+.vc .pl{width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.vc .pl:after{content:"";margin-left:5px;border-left:17px solid var(--night);border-top:10px solid transparent;border-bottom:10px solid transparent}
+.vc .len{position:absolute;left:12px;bottom:10px;font-size:13px;color:#dfe5f0}
+.vc b{display:block;font-size:17px;line-height:1.3;margin:14px 0 4px}
+.vc p{margin:0;color:var(--soft);font-size:15px}
+.vc:hover b{text-decoration:underline;text-underline-offset:3px}
+
+/* page de phase */
+.phead{background:var(--mist);border-bottom:1px solid var(--line)}
+.phead .wrap{padding-block:clamp(32px,5vw,64px)}
+.crumb{font-size:14px;color:var(--soft);margin-bottom:14px;display:flex;flex-wrap:wrap;gap:6px}
+.crumb a{color:var(--soft)}
+.crumb a:after{content:"/";margin-left:6px;opacity:.6}
+.phead h1{font-size:clamp(32px,4.6vw,56px);line-height:1.02;max-width:22ch}
+.phead p{font-size:17px;color:var(--soft);max-width:62ch;margin:16px 0 26px}
+.mlist{list-style:none;margin:0;padding:0;counter-reset:m}
+.mrow a{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:4px 20px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.mrow .nn{font-weight:800;color:var(--gold);font-size:15px}
+.mrow .tt{font-weight:700;font-size:18px;line-height:1.3}
+.mrow .info{font-size:14px;color:var(--soft);white-space:nowrap}
+.mrow.done .nn{color:var(--green)}
+.mrow a:hover .tt{text-decoration:underline;text-underline-offset:3px}
+.mrow .ok{color:var(--green);font-weight:700}
+.evc{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 20px;margin:0 0 8px;border-radius:8px;background:var(--mist);text-decoration:none}
+.evc b{font-size:17px}
+.evc span{color:var(--soft);font-size:14.5px}
+.evc .st{font-weight:700;color:var(--ink)}
+
+/* lecteur */
+.reader{display:grid;grid-template-columns:250px minmax(0,1fr) 210px;gap:48px;max-width:1320px;margin:0 auto;padding:36px max(4vw,18px) 80px}
+.side,.toc{position:sticky;top:92px;align-self:start;max-height:calc(100vh - 110px);overflow:auto}
+.side h4{font-size:13.5px;font-weight:700;color:var(--soft);margin:0 0 10px}
+.side a{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:6px;padding:7px 8px;border-radius:6px;text-decoration:none;font-size:14.5px;line-height:1.35;color:var(--soft)}
+.side a .nn{font-weight:700}
+.side a:hover{background:var(--mist);color:var(--ink)}
+.side a.on{background:var(--mist);color:var(--ink);font-weight:600}
+.side a.done .nn{color:var(--green)}
+article{max-width:66ch}
+article h1{font-size:clamp(32px,4.4vw,50px);line-height:1.04;margin-bottom:18px}
+.lead{font-family:var(--serif);font-size:calc(var(--fs) * 1.12);line-height:1.6;color:var(--soft);margin:0 0 24px}
+.tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:14px 0;margin-bottom:8px;border-block:1px solid var(--line);font-size:14px;color:var(--soft)}
+.tools .sz{display:flex;gap:6px;margin-right:auto}
+.tools .sz button{width:40px;height:40px;border-radius:6px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700}
+.tools .btn{min-height:40px}
+.tools .btn.lu{border-color:var(--green);color:var(--green)}
+.body{font-family:var(--serif);font-size:var(--fs);line-height:1.72}
+.body p{margin:0 0 1em}
+.body h3{font-family:var(--sans);font-size:calc(var(--fs) * 1.18);font-weight:800;letter-spacing:-.015em;line-height:1.25;margin:2.2em 0 .7em}
+.body strong{font-weight:600}
+.body ul,.body ol{padding-left:1.3em;margin:0 0 1em}
+.body li{margin:.35em 0}
+.body blockquote{margin:1.5em 0;padding:4px 0 4px 22px;border-left:3px solid var(--goldb);font-style:italic}
+.body blockquote p{margin:.4em 0}
+.body table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:15px;line-height:1.45}
+.body th{text-align:left;font-weight:700}
+.body th,.body td{border-bottom:1px solid var(--line);padding:10px 12px 10px 0;vertical-align:top}
+.body a{color:var(--gold)}
+.tw{overflow-x:auto;margin:1.4em 0}
+.mvids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:20px;margin:24px 0 8px}
+.mvids .vc b{font-size:15.5px}
+.mvids .vc p{display:none}
+.toc b{display:block;font-size:13.5px;color:var(--soft);margin-bottom:10px}
+.toc a{display:block;padding:6px 0 6px 12px;border-left:2px solid var(--line);text-decoration:none;color:var(--soft);font-size:14px;line-height:1.35}
+.toc a:hover{color:var(--ink);border-color:var(--goldb)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+.pager a{text-decoration:none;font-weight:700;line-height:1.35}
+.pager small{display:block;font-weight:600;color:var(--soft);font-size:13.5px;margin-bottom:4px}
+.pager .nx{grid-column:2;text-align:right}
+.msel{display:none}
+
+/* quiz */
+.quiz{margin-top:56px;padding:28px clamp(18px,3vw,32px);border-radius:10px;background:var(--mist)}
+.quiz h3{font-size:22px;margin:0 0 6px}
+.qn,.warn{font-size:14.5px;color:var(--soft);margin:0 0 6px}
+.warn{margin-bottom:18px}
+.qq{padding:18px 0;border-top:1px solid var(--line)}
+.qq>p{margin:0 0 12px;font-weight:700;line-height:1.4}
+.qq>p small{font-weight:500;color:var(--soft)}
+.opt{display:flex;gap:12px;align-items:flex-start;min-height:46px;padding:11px 14px;margin:8px 0;border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer;line-height:1.4}
+.opt input{margin:2px 0 0;flex:none;width:18px;height:18px;accent-color:var(--night)}
+.opt:has(input:checked){border-color:var(--ink)}
+.opt.ok{border-color:var(--green);box-shadow:inset 4px 0 0 var(--green)}
+.opt.ko{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+.opt.miss{border-style:dashed;border-color:var(--green)}
+.qq textarea{width:100%;min-height:100px;border-radius:6px;border:1px solid var(--line);background:var(--bg);padding:12px 14px;font-size:16px}
+.scale{display:flex;flex-wrap:wrap;gap:8px}.scale .opt{margin:0;flex:1 1 130px}
+.qres{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:20px}
+.score{font-size:28px;font-weight:800}
+.pass{color:var(--green)}.fail{color:var(--red)}
+
+/* recherche */
+.res{max-width:800px}
+.res h1{font-size:clamp(28px,3.4vw,40px);margin-bottom:8px}
+.res .sub{color:var(--soft);margin:0 0 20px}
+.res a{display:block;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:700;font-size:17px}
+.res small{display:block;color:var(--gold);font-size:13.5px;margin-bottom:2px}
+.res a p{margin:6px 0 0;color:var(--soft);font-weight:400;font-size:15px;font-family:var(--serif)}
+mark{background:color-mix(in srgb,var(--goldb) 40%,transparent);color:inherit;border-radius:2px}
+.load{padding:96px 18px;text-align:center;color:var(--soft)}
+
+footer{background:var(--night2);color:#b5c0d6;font-size:14.5px}
+footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding-block:48px}
+footer b{display:block;color:#fff;font-size:15px;margin-bottom:8px}
+footer a{color:#e3c77f}
+footer .srcs a{display:block;margin:3px 0}
+footer img{width:44px;margin-bottom:12px;background:#fff;border-radius:50%;padding:3px}
+
+@media(max-width:1180px){.reader{grid-template-columns:230px minmax(0,1fr)}.toc{display:none}}
+@media(max-width:900px){.reader{grid-template-columns:minmax(0,1fr);gap:0;padding-top:20px}.side{display:none}
+ .msel{display:block;width:100%;height:46px;border-radius:6px;border:1px solid var(--line);background:var(--mist);padding:0 12px;font-size:15px;margin-bottom:22px}
+ .stop a{grid-template-columns:56px minmax(0,1fr);gap:0 18px}.stop .side2{grid-column:2;text-align:left;margin-top:12px}
+ .head{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.top .wrap{flex-wrap:wrap;height:auto;padding-block:10px;gap:10px}.nav{margin-left:auto}.nav a.opt2{display:none}
+ .search{order:3;width:100%}.search input{width:100%}.brand span{display:none}
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}.seal{display:none}
+ .mrow a{grid-template-columns:52px minmax(0,1fr)}.mrow .info{grid-column:2;white-space:normal}
+ .pager{grid-template-columns:minmax(0,1fr)}.pager .nx{grid-column:1;text-align:left}}
+@media(prefers-reduced-motion:no-preference){.dot circle{transition:stroke-dashoffset .9s ease .2s}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#accueil"><img src="logo-mqi.png" alt=""><span><b>Parcours MQI</b><span>Minhaj-ul-Quran · en français</span></span></a>
+  <nav class="nav" aria-label="Navigation principale"><a href="#phases" class="opt2">Le parcours</a><a href="#mc">Mission Course</a><a href="#videos">Vidéos</a></nav>
+  <div class="search"><input id="q" type="search" placeholder="Rechercher dans le parcours" aria-label="Rechercher dans le parcours" autocomplete="off"></div>
+</div></header>
+<main id="app"><div class="load" id="boot">Chargement du parcours…</div></main>
+<footer><div class="wrap">
+  <div><img src="logo-mqi.png" alt=""><b>Parcours MQI en français</b>Le programme d'intégration et de développement de MQI Norway (Minhaj Academy) et le Mission Course de MQI, rendus en français. Les versets du Coran sont cités d'après The Manifest Qur'ān de Shaykh-ul-Islam.</div>
+  
+  <div><b>Vidéos</b>Les vidéos s'ouvrent sur YouTube. Six liens des notes d'origine ne fonctionnent plus (vidéos supprimées ou privées) et ne sont pas repris : Ghaus-ul-Azam, le mariage du Shaykh, la bay'a des membres à vie, « Naukar ki te nakhra ki », « Time to change » et l'entretien avec Shaista Wahidi.</div>
+</div></footer>
+<script>const META={"phases": [{"id": "intro", "n": "Introduction", "t": "Introduction", "d": "Comment se déroule le parcours, puis un premier module : « En route vers le changement »."}, {"id": "p1", "n": "Phase 1", "t": "Les fondements : histoire et causes", "d": "Comprendre les notions de base et le contexte du travail de renouveau (tajdid) en islam, et voir comment la pensée de Shaykh-ul-Islam s'est formée. Ce socle donne le contexte et les connaissances utiles pour la suite du parcours."}, {"id": "p2", "n": "Phase 2", "t": "Nos racines spirituelles et nos guides", "d": "Faire naître l'amour, la loyauté et la compréhension envers les sources spirituelles et la direction de MQI."}, {"id": "p3", "n": "Phase 3", "t": "Minhaj-ul-Quran : son histoire et sa pensée", "d": "Donner une vue d'ensemble de la vision de MQI, de ses objectifs principaux, de ses méthodes de travail et de son identité propre."}, {"id": "p4", "n": "Phase 4", "t": "Notre lien avec Allah ﷻ, le Prophète ﷺ, le Coran et le savoir", "d": "Renforcer la relation à Allah ﷻ, au Prophète ﷺ, au Coran et au savoir, et motiver une pratique personnelle. L'introspection et le travail intérieur sont essentiels dans cette phase."}, {"id": "p5", "n": "Phase 5", "t": "Le chemin de la croissance spirituelle", "d": "Renforcer l'ancrage spirituel et donner des repères pratiques pour la pratique personnelle, avec une place centrale pour l'introspection et le travail intérieur."}, {"id": "p6", "n": "Phase 6", "t": "La vie associative et ses responsabilités", "d": "Former aux manières d'être et à la culture de travail de MQI. Chacun est invité à s'évaluer, à évaluer son travail et à travailler à son propre développement."}, {"id": "p7", "n": "Phase 7", "t": "Devenir membre, vivre en communauté", "d": "Comprendre ce qu'est l'adhésion à vie à MQI, les engagements qu'elle implique et ce qu'elle apporte, afin de renouveler l'intention et l'engagement envers la communauté."}, {"id": "mc", "n": "Mission Course", "t": "Mission Course", "d": "Le cours de formation de MQI en anglais, traduit en français : Qudwat-ul-Awliya, Shaykh-ul-Islam, l'histoire et la méthode de MQI, Moïse et Khidr, les rêves, et des annexes. Les modules en double avec les phases y renvoient."}], "videos": {"playlist": {"t": "Huzoor Qudwat-ul-Awliya ka Roohani Muqaam", "d": "Playlist en 13 parties (ourdou) sur le rang spirituel de Qudwat-ul-Awliya.", "u": "https://www.youtube.com/playlist?list=PL72A81D44581F884D", "k": "Playlist · 13 vidéos"}, "mlmm": {"t": "My Life My Mission – Questions and Answers", "d": "Shaykh-ul-Islam répond à des questions sur sa vie et sa mission : pour le connaître sur le plan personnel.", "u": "https://www.youtube.com/watch?v=4ydtbs4APuU", "k": "Vidéo · ourdou/anglais"}, "dk": {"t": "European Peace Conference 2012, Danemark", "d": "Discours de Shaykh-ul-Islam ; l'extrait montré pendant le cours commence à 2:15:00.", "u": "https://www.youtube.com/watch?v=qQQtqhcCwRE&t=8100s", "k": "Vidéo · à partir de 2:15:00"}}, "docs": {}, "mods": [{"id": "intro-1", "ph": "intro", "num": "I.1", "t": "Bienvenue dans le parcours", "w": 300, "merged": false}, {"id": "intro-2", "ph": "intro", "num": "I.2", "t": "En route vers le changement", "w": 1873, "merged": false}, {"id": "p1-1", "ph": "p1", "num": "1.1", "t": "La mission du Prophète ﷺ et les devoirs de la prophétie", "w": 4275, "merged": false}, {"id": "p1-2", "ph": "p1", "num": "1.2", "t": "Pourquoi la Oumma a décliné", "w": 828, "merged": false}, {"id": "p1-3", "ph": "p1", "num": "1.3", "t": "Pourquoi les mouvements religieux du XXe siècle ont échoué", "w": 1127, "merged": false}, {"id": "p1-4", "ph": "p1", "num": "1.4", "t": "Le renouveau (tajdid) et le rénovateur (mujaddid)", "w": 3223, "merged": false}, {"id": "p1-5", "ph": "p1", "num": "1.5", "t": "Une pensée en héritage, d'Allama Iqbal à Shaykh-ul-Islam", "w": 1658, "merged": false}, {"id": "p2-1", "ph": "p2", "num": "2.1", "t": "Ghaus-ul-Azam Shaykh Abdul Qadir Gilani (ra)", "w": 3273, "merged": false}, {"id": "p2-2", "ph": "p2", "num": "2.2", "t": "Qudwat-ul-Awliya Sayyidina Shaykh Tahir Alauddin al-Qadri al-Gilani al-Baghdadi (ra)", "w": 1594, "merged": false}, {"id": "p2-3", "ph": "p2", "num": "2.3", "t": "Hazrat Farid-e-Millat Dr Farid-ud-Din Qadri (ra)", "w": 468, "merged": false}, {"id": "p2-4", "ph": "p2", "num": "2.4", "t": "La vie de Shaykh-ul-Islam Dr Muhammad Tahir-ul-Qadri", "w": 5047, "merged": false}, {"id": "p2-5", "ph": "p2", "num": "2.5", "t": "La famille de Shaykh-ul-Islam Dr Muhammad Tahir-ul-Qadri", "w": 1334, "merged": false}, {"id": "p2-6", "ph": "p2", "num": "2.6", "t": "L'œuvre de Shaykh-ul-Islam, ses chaînes de transmission et ses autorisations", "w": 2518, "merged": false}, {"id": "p3-1", "ph": "p3", "num": "3.1", "t": "Présentation de MQI", "w": 1206, "merged": false}, {"id": "p3-2", "ph": "p3", "num": "3.2", "t": "Le but premier de MQI", "w": 670, "merged": false}, {"id": "p3-3", "ph": "p3", "num": "3.3", "t": "Les objectifs de MQI", "w": 1820, "merged": false}, {"id": "p3-4", "ph": "p3", "num": "3.4", "t": "Les cinq étapes du travail de MQI", "w": 903, "merged": false}, {"id": "p3-5", "ph": "p3", "num": "3.5", "t": "L'invitation (da'wa)", "w": 2357, "merged": false}, {"id": "p3-6", "ph": "p3", "num": "3.6", "t": "L'organisation (tanzim)", "w": 1147, "merged": false}, {"id": "p3-7", "ph": "p3", "num": "3.7", "t": "La formation (tarbiya)", "w": 2676, "merged": false}, {"id": "p3-8", "ph": "p3", "num": "3.8", "t": "Ce qui rend MQI unique : le savoir", "w": 1112, "merged": false}, {"id": "p3-9", "ph": "p3", "num": "3.9", "t": "Ce qui rend MQI unique : la croyance", "w": 1748, "merged": false}, {"id": "p3-10", "ph": "p3", "num": "3.10", "t": "Ce qui rend MQI unique : l'organisation", "w": 512, "merged": false}, {"id": "p3-11", "ph": "p3", "num": "3.11", "t": "Ce qui rend MQI unique : la spiritualité", "w": 613, "merged": false}, {"id": "p3-12", "ph": "p3", "num": "3.12", "t": "Ce qui rend MQI unique : sa pensée", "w": 1236, "merged": false}, {"id": "p3-13", "ph": "p3", "num": "3.13", "t": "Ce qu'ont accompli Shaykh-ul-Islam et MQI", "w": 1492, "merged": false}, {"id": "p4-1", "ph": "p4", "num": "4.1", "t": "Notre lien avec Allah ﷻ", "w": 2202, "merged": false}, {"id": "p4-2", "ph": "p4", "num": "4.2", "t": "Notre lien avec le Prophète ﷺ", "w": 1257, "merged": false}, {"id": "p4-3", "ph": "p4", "num": "4.3", "t": "Aimer sincèrement Allah ﷻ et Son Prophète ﷺ", "w": 994, "merged": false}, {"id": "p4-4", "ph": "p4", "num": "4.4", "t": "Se tourner vers le Coran", "w": 1600, "merged": false}, {"id": "p4-5", "ph": "p4", "num": "4.5", "t": "Appeler au savoir", "w": 1558, "merged": false}, {"id": "p5-1", "ph": "p5", "num": "5.1", "t": "Le sens de la vie", "w": 2120, "merged": false}, {"id": "p5-2", "ph": "p5", "num": "5.2", "t": "Se protéger, au-dehors comme au-dedans", "w": 1786, "merged": false}, {"id": "p5-3", "ph": "p5", "num": "5.3", "t": "Les étapes de la piété", "w": 1658, "merged": false}, {"id": "p5-4", "ph": "p5", "num": "5.4", "t": "Faire son examen de conscience (muhasaba)", "w": 3384, "merged": false}, {"id": "p5-5", "ph": "p5", "num": "5.5", "t": "Changer en profondeur", "w": 3626, "merged": false}, {"id": "p5-6", "ph": "p5", "num": "5.6", "t": "L'islam et la foi (iman)", "w": 1996, "merged": false}, {"id": "p6-1", "ph": "p6", "num": "6.1", "t": "C'est Allah ﷻ qui choisit Ses serviteurs", "w": 1121, "merged": false}, {"id": "p6-2", "ph": "p6", "num": "6.2", "t": "La sincérité de l'intention", "w": 814, "merged": false}, {"id": "p6-3", "ph": "p6", "num": "6.3", "t": "Une seule famille", "w": 1576, "merged": false}, {"id": "p6-4", "ph": "p6", "num": "6.4", "t": "Garder une âme dans le travail de bureau", "w": 2360, "merged": false}, {"id": "p6-5", "ph": "p6", "num": "6.5", "t": "Diriger et coordonner", "w": 1250, "merged": false}, {"id": "p6-6", "ph": "p6", "num": "6.6", "t": "La mission avant tout", "w": 853, "merged": false}, {"id": "p6-7", "ph": "p6", "num": "6.7", "t": "Le train de la mission", "w": 1964, "merged": false}, {"id": "p6-8", "ph": "p6", "num": "6.8", "t": "Accueillir une plainte ou une critique", "w": 467, "merged": false}, {"id": "p6-9", "ph": "p6", "num": "6.9", "t": "Prévenir l'épuisement des bénévoles", "w": 1836, "merged": false}, {"id": "p6-10", "ph": "p6", "num": "6.10", "t": "Attirer les bénévoles et les garder", "w": 761, "merged": false}, {"id": "p7-1", "ph": "p7", "num": "7.1", "t": "Bien choisir sa compagnie", "w": 1569, "merged": false}, {"id": "p7-2", "ph": "p7", "num": "7.2", "t": "Un temps d'épreuves (fitna)", "w": 1861, "merged": false}, {"id": "p7-3", "ph": "p7", "num": "7.3", "t": "Chaque musulman appelle à Allah", "w": 1214, "merged": false}, {"id": "p7-4", "ph": "p7", "num": "7.4", "t": "Bien choisir sa communauté", "w": 1023, "merged": false}, {"id": "p7-5", "ph": "p7", "num": "7.5", "t": "Devenir membre : le rafiq et la rafaqat", "w": 3537, "merged": false}, {"id": "p7-6", "ph": "p7", "num": "7.6", "t": "Ce qu'on attend d'un membre, et comment inviter", "w": 3169, "merged": false}, {"id": "p7-7", "ph": "p7", "num": "7.7", "t": "Ce que l'adhésion apporte", "w": 2121, "merged": false}, {"id": "p7-8", "ph": "p7", "num": "7.8", "t": "De membre (rafiq) à membre actif (karkun)", "w": 1218, "merged": false}, {"id": "p7-9", "ph": "p7", "num": "7.9", "t": "Vivre sa religion et la transmettre", "w": 1580, "merged": false}, {"id": "mc-1", "ph": "mc", "num": "MC 1", "t": "Qudwat-ul-Awliya", "w": 2288, "merged": false}, {"id": "mc-2", "ph": "mc", "num": "MC 2", "t": "Shaykh-ul-Islam", "w": 6183, "merged": false}, {"id": "mc-3", "ph": "mc", "num": "MC 3", "t": "Minhaj-ul-Quran : son histoire, sa vision, sa méthode", "w": 5493, "merged": false}, {"id": "mc-4", "ph": "mc", "num": "MC 4", "t": "Servir la religion (khidmat-e-din) et l'intention sincère", "w": 59, "merged": false}, {"id": "mc-5", "ph": "mc", "num": "MC 5", "t": "La vie collective dans la mission", "w": 59, "merged": false}, {"id": "mc-6", "ph": "mc", "num": "MC 6", "t": "Moïse et Khidr : des leçons pour la vie associative", "w": 2466, "merged": false}, {"id": "mc-7", "ph": "mc", "num": "MC 7", "t": "Le caractère et les relations des membres actifs (akhlaq o tarbiya)", "w": 69, "merged": false}, {"id": "mc-8", "ph": "mc", "num": "MC 8", "t": "La dimension spirituelle : l'adoration et le savoir", "w": 47, "merged": false}, {"id": "mc-9", "ph": "mc", "num": "MC 9", "t": "Les rêves et la dimension spirituelle", "w": 437, "merged": false}, {"id": "mc-10", "ph": "mc", "num": "MC 10", "t": "Le voyage vers la révolution", "w": 24, "merged": false}, {"id": "mc-a", "ph": "mc", "num": "Annexes", "t": "Mujaddid, Minhaj-ul-ʿAmal, recommandations", "w": 1559, "merged": false}]};</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const P=META.phases, V=META.videos;
+const PM=Object.fromEntries(P.map(p=>[p.id,p]));
+const LBL={intro:'I',mc:'MC'};
+const lbl=id=>LBL[id]||id.slice(1);
+const pname=p=>p.id==='intro'?'Introduction':p.id==='mc'?'Mission Course':p.n;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let C=null, CM={}, QZ=null;
+const store={get(k,d){try{const v=localStorage.getItem('mqi-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mqi-'+k,JSON.stringify(v))}catch(e){}}};
+let done=new Set(store.get('done',[]));
+let qbest=store.get('qbest',{});let evs=store.get('evals',{});
+let fs=store.get('fs2',19);document.documentElement.style.setProperty('--fs',fs+'px');
+const modsOf=ph=>META.mods.filter(m=>m.ph===ph);
+const real=ph=>modsOf(ph).filter(m=>!m.merged);
+const pct=ph=>{const r=real(ph);return r.length?Math.round(100*r.filter(m=>done.has(m.id)).length/r.length):0};
+const mins=w=>Math.max(1,Math.round(w/200));
+const hrs=w=>{const h=w/200/60;return h<1?Math.round(h*60)+' min':(Math.round(h*10)/10).toString().replace('.',',')+' h'};
+const pl=(n,s,p)=>n+' '+(n>1?(p||s+'s'):s);
+void P.filter(p=>p.id!=='intro').map(p=>`<a href="${esc(META.docs[p.id])}">${esc(p.id==='p1'?'Introduction et Phase 1':p.n)}</a>`).join('');
+const vcard=k=>{const v=V[k];return `<a class="vc" href="${esc(v.u)}" target="_blank" rel="noopener"><div class="th"><img src="logo-mqi.png" alt=""><span class="pl" aria-hidden="true"></span><span class="len">${esc(v.k)}</span></div><b>${esc(v.t)}</b><p>${esc(v.d)}</p></a>`};
+const ring=p=>{const c=2*Math.PI*26.5;return p>0&&p<100?`<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26.5" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p/100)}"/></svg>`:''};
+function home(){
+  const last=store.get('last',null), lm=last&&META.mods.find(m=>m.id===last);
+  const tot=META.mods.filter(m=>!m.merged), nd=tot.filter(m=>done.has(m.id)).length;
+  const first=lm||META.mods[0];
+  const cur=lm?lm.ph:null;
+  app.innerHTML=`<section class="hero"><div class="wrap"><div>
+  <h1>Se former à la mission, pas à pas</h1>
+  <p>Le parcours de formation de Minhaj-ul-Quran en français : une introduction, sept phases et le Mission Course, de la vie des maîtres spirituels jusqu'à l'engagement dans la vie associative.</p>
+  <div class="cta"><a class="btn or" href="#m-${first.id}">${lm?'Reprendre la lecture':'Commencer le parcours'}</a><span class="count">${lm?`Vous en étiez à <strong>${esc(lm.num+' '+lm.t)}</strong>`:`${tot.length} modules, à lire dans l'ordre`}${nd?`. ${pl(nd,'module lu','modules lus')} sur ${tot.length}.`:''}</span></div>
+  </div><div class="seal"><img src="logo-mqi.png" alt="Logo de Minhaj-ul-Quran International"></div></div></section>
+  <section class="sec" id="phases-list"><div class="wrap"><div class="head"><h2>Le chemin</h2><p>Les étapes se suivent dans l'ordre. Comptez un à deux mois par phase pour lire, réfléchir et mettre en pratique ; votre progression est gardée dans ce navigateur.</p></div>
+  <ol class="path">${P.map(p=>{const r=real(p.id),w=r.reduce((a,m)=>a+m.w,0),pc=pct(p.id);return `<li class="stop ${pc===100?'full':p.id===cur?'now':''}"><a href="#${p.id}"><span class="dot">${ring(pc)}${pc===100?'✓':lbl(p.id)}</span><span><span class="k">${esc(pname(p))}</span><h3 class="t">${esc(p.id==='intro'?'Bienvenue dans le parcours':p.t)}</h3><p>${esc(p.d)}</p></span><span class="side2"><strong>${pl(r.length,'module')}</strong>${hrs(w)} de lecture${pc?`<div class="meter"><i style="width:${pc}%"></i></div>`:''}</span></a></li>`}).join('')}</ol></div></section>
+  <section class="sec mist" id="videos-list"><div class="wrap"><div class="head"><h2>Vidéos</h2><p>Les vidéos recommandées par le Mission Course qui sont encore en ligne. Vous les retrouvez aussi dans les modules concernés.</p></div><div class="vids">${Object.keys(V).map(vcard).join('')}</div></div></section>`;
+}
+function phase(id){
+  const p=PM[id], ms=modsOf(id), next=ms.find(m=>!done.has(m.id)&&!m.merged)||ms[0];
+  const ev=k=>QZ&&QZ[id+'-'+k]?`<a class="evc" href="#eval-${id}-${k}"><span><b>${k==='pre'?'Avant de commencer':'Bilan de fin de phase'}</b><br><span>${k==='pre'?'Une courte auto-évaluation pour faire le point.':'Mesurez le chemin parcouru.'}</span></span><span class="st">${evs[id+'-'+k]?'Fait':'Commencer'}</span></a>`:'';
+  app.innerHTML=`<section class="phead"><div class="wrap"><nav class="crumb" aria-label="Fil d'Ariane"><a href="#accueil">Accueil</a><span>${esc(pname(p))}</span></nav><h1>${esc(p.t)}</h1><p>${esc(p.d)}</p>
+  <div class="cta"><a class="btn or" href="#m-${next.id}">${pct(id)?'Continuer la phase':'Commencer la phase'}</a>${pct(id)?`<span style="color:var(--soft);font-size:15px">${pct(id)} % lu</span>`:''}</div></div></section>
+  <section class="sec" style="padding-top:36px"><div class="wrap" style="max-width:900px">${ev('pre')}<ol class="mlist">${ms.map(m=>`<li class="mrow ${done.has(m.id)?'done':''}"><a href="#m-${m.id}"><span class="nn">${esc(m.num)}</span><span class="tt">${esc(m.t)}</span><span class="info">${done.has(m.id)?'<span class="ok">Lu</span>, ':''}${m.merged?'renvoi vers une autre phase':mins(m.w)+' min'}${qbest[m.id]!=null?`, quiz ${qbest[m.id]} %`:''}</span></a></li>`).join('')}</ol><div style="margin-top:24px">${ev('post')}</div></div></section>`;
+  window.scrollTo(0,0);
+}
+function quizHTML(key,title){
+  const q=QZ&&QZ[key]; if(!q)return '';
+  const ev=q.k!=='quiz', saved=ev?(evs[key]||{}):{};
+  const body=q.qs.map((x,i)=>{
+    const nm=`${key}-q${i}`;
+    if(x.type==='text')return `<div class="qq"><p>${esc(x.t)}</p><textarea id="${nm}" data-i="${i}" aria-label="${esc(x.t)}">${esc(saved[i]||'')}</textarea></div>`;
+    if(x.type==='confirm')return `<div class="qq"><label class="opt"><input type="checkbox" id="${nm}" data-i="${i}" ${saved[i]?'checked':''}><span>${esc(x.t)}</span></label></div>`;
+    const multi=x.type==='multi', typ=multi?'checkbox':'radio';
+    const opts=x.o.map((o,j)=>`<label class="opt"><input type="${typ}" name="${nm}" value="${j}" ${saved[i]==j?'checked':''}><span>${esc(o)}</span></label>`).join('');
+    return `<div class="qq" data-i="${i}"><p>${i+1}. ${esc(x.t)}${multi&&!/plusieurs réponses/i.test(x.t)?' <small>(plusieurs réponses possibles)</small>':''}</p>${x.type==='scale'?`<div class="scale">${opts}</div>`:opts}</div>`;
+  }).join('');
+  const best=qbest[key];
+  return `<section class="quiz" id="quiz-${key}"><h3>${esc(title)}</h3>
+  <p class="qn">${ev?'Pas de bonne ou de mauvaise réponse. Vos réponses restent dans ce navigateur.':`${q.qs.length} questions, réussite à partir de 60 %${best!=null?`. Votre meilleur score : ${best} %`:''}.`}</p>
+  ${ev?'':'<p class="warn">Les bonnes réponses ont été déduites du contenu du cours et restent à valider.</p>'}
+  ${body}<div class="qres"><button class="btn or" data-qk="${key}">${ev?'Enregistrer mes réponses':'Vérifier mes réponses'}</button><span class="qout" role="status"></span></div></section>`;
+}
+function bindQuiz(key){
+  const sec=document.getElementById('quiz-'+key); if(!sec)return;
+  const q=QZ[key], btn=sec.querySelector('[data-qk]'), out=sec.querySelector('.qout');
+  btn.onclick=()=>{
+    if(q.k!=='quiz'){
+      const v={};q.qs.forEach((x,i)=>{const nm=`${key}-q${i}`;if(x.type==='text')v[i]=document.getElementById(nm).value;else if(x.type==='confirm')v[i]=document.getElementById(nm).checked;else{const c=sec.querySelector(`input[name="${nm}"]:checked`);if(c)v[i]=+c.value}});
+      evs[key]=v;store.set('evals',evs);out.textContent='Réponses enregistrées.';return;
+    }
+    if(btn.dataset.done){sec.querySelectorAll('input').forEach(i=>{i.checked=false;i.disabled=false});sec.querySelectorAll('.opt').forEach(o=>o.classList.remove('ok','ko','miss'));delete btn.dataset.done;btn.textContent='Vérifier mes réponses';out.textContent='';return}
+    let pts=0,n=0;
+    q.qs.forEach((x,i)=>{if(x.type==='text')return;n++;const nm=`${key}-q${i}`;const ins=[...sec.querySelectorAll(`input[name="${nm}"]`)];const pick=ins.filter(e=>e.checked).map(e=>+e.value);
+      const good=pick.length===x.a.length&&pick.every(p=>x.a.includes(p));if(good)pts++;
+      ins.forEach(e=>{const j=+e.value,lab=e.closest('.opt');e.disabled=true;if(x.a.includes(j))lab.classList.add(e.checked?'ok':'miss');else if(e.checked)lab.classList.add('ko')})});
+    const pc=Math.round(100*pts/n);qbest[key]=Math.max(qbest[key]||0,pc);store.set('qbest',qbest);
+    out.innerHTML=`<span class="score ${pc>=60?'pass':'fail'}">${pc} %</span> ${pts} bonnes réponses sur ${n}. ${pc>=60?'Quiz réussi.':'Relisez le module, puis recommencez.'}`;
+    btn.dataset.done=1;btn.textContent='Recommencer le quiz';
+  };
+}
+function evalPage(ph,kind){
+  const key=ph+'-'+kind,p=PM[ph];
+  if(!QZ){app.innerHTML='<div class="load" id="boot">Chargement…</div>';return}
+  app.innerHTML=`<section class="phead"><div class="wrap"><nav class="crumb" aria-label="Fil d'Ariane"><a href="#accueil">Accueil</a><a href="#${ph}">${esc(pname(p))}</a><span>${kind==='pre'?'Avant de commencer':'Bilan'}</span></nav><h1>${kind==='pre'?'Avant de commencer':'Bilan de fin de phase'}</h1><p>${esc(p.t)}</p></div></section><section class="sec" style="padding-top:24px"><div class="wrap" style="max-width:820px">${quizHTML(key,kind==='pre'?'Auto-évaluation de départ':'Auto-évaluation de fin de phase')}<p style="margin-top:28px"><a class="btn" href="#${ph}">Retour à la phase</a></p></div></section>`;
+  window.scrollTo(0,0);bindQuiz(key);
+}
+function modulePage(id){
+  const m=CM[id]; if(!m){app.innerHTML='<div class="load">Ce module est introuvable. <a href="#accueil">Revenir à l\'accueil</a></div>';return}
+  const ms=modsOf(m.ph), i=ms.findIndex(x=>x.id===id), pv=ms[i-1], nx=ms[i+1]||(()=>{const pi=P.findIndex(p=>p.id===m.ph);const np=P[pi+1];return np?modsOf(np.id)[0]:null})();
+  store.set('last',id);
+  const tables=m.html.replace(/<table>/g,'<div class="tw"><table>').replace(/<\/table>/g,'</table></div>');
+  app.innerHTML=`<div class="reader">
+  <aside class="side" aria-label="Modules de la phase"><h4>${esc(pname(PM[m.ph]))}</h4>${ms.map(x=>`<a href="#m-${x.id}" class="${x.id===id?'on':''} ${done.has(x.id)?'done':''}" ${x.id===id?'aria-current="page"':''}><span class="nn">${esc(x.num)}</span><span>${esc(x.t)}</span></a>`).join('')}</aside>
+  <article>
+   <select class="msel" id="msel" aria-label="Changer de module">${ms.map(x=>`<option value="${x.id}" ${x.id===id?'selected':''}>${esc(x.num+'  '+x.t)}</option>`).join('')}</select>
+   <nav class="crumb" aria-label="Fil d'Ariane"><a href="#accueil">Accueil</a><a href="#${m.ph}">${esc(pname(PM[m.ph]))}</a><span>${esc(m.num)}</span></nav>
+   <h1>${esc(m.t)}</h1>
+   ${m.lead?`<p class="lead">${m.lead}</p>`:''}
+   <div class="tools"><span class="sz"><button id="fm" aria-label="Réduire le texte">A−</button><button id="fp" aria-label="Agrandir le texte">A+</button></span><span>${mins(m.w)} min de lecture</span><button class="btn ${done.has(id)?'lu':''}" id="mk">${done.has(id)?'Lu':'Marquer comme lu'}</button></div>
+   ${m.v.length?`<div class="mvids">${m.v.map(vcard).join('')}</div>`:''}
+   <div class="body">${tables}</div>
+   ${quizHTML(id,'Quiz du module')}
+   <nav class="pager" aria-label="Module précédent et suivant">${pv?`<a href="#m-${pv.id}"><small>Module précédent</small>${esc(pv.num+'  '+pv.t)}</a>`:''}${nx?`<a class="nx" href="#m-${nx.id}"><small>Module suivant</small>${esc(nx.num+'  '+nx.t)}</a>`:''}</nav>
+  </article>
+  <nav class="toc" aria-label="Sections du module">${m.secs.length?`<b>Dans ce module</b>`+m.secs.map((s,k)=>`<a href="#" data-s="${id}-s${k+1}">${esc(s.replace(/\*\*/g,''))}</a>`).join(''):''}</nav></div>`;
+  window.scrollTo(0,0);
+  bindQuiz(id);
+  $('#mk').onclick=()=>{done.has(id)?done.delete(id):done.add(id);store.set('done',[...done]);const b=$('#mk');b.textContent=done.has(id)?'Lu':'Marquer comme lu';b.classList.toggle('lu',done.has(id));document.querySelector('.side a.on')?.classList.toggle('done',done.has(id))};
+  const setfs=()=>{store.set('fs2',fs);document.documentElement.style.setProperty('--fs',fs+'px')};
+  $('#fp').onclick=()=>{fs=Math.min(24,fs+1);setfs()};
+  $('#fm').onclick=()=>{fs=Math.max(16,fs-1);setfs()};
+  $('#msel').onchange=e=>{location.hash='m-'+e.target.value};
+  for(const a of document.querySelectorAll('.toc a'))a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.s)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+}
+function search(q){
+  const t=q.trim().toLowerCase(); if(t.length<2)return route();
+  if(!C){app.innerHTML='<div class="load">Chargement du contenu…</div>';return}
+  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const nt=norm(t), hits=[];
+  for(const m of C){const txt=m._t||(m._t=(m.lead+' '+m.html).replace(/<[^>]+>/g,' ').replace(/\s+/g,' '));const nx=m._n||(m._n=norm(txt));let k=nx.indexOf(nt),n=0;const first=k;while(k>-1){n++;k=nx.indexOf(nt,k+1)}if(n||norm(m.t).includes(nt))hits.push([m,n+(norm(m.t).includes(nt)?50:0),first,txt])}
+  hits.sort((a,b)=>b[1]-a[1]);
+  app.innerHTML=`<section class="sec" style="padding-top:40px"><div class="wrap res"><h1>Résultats pour « ${esc(q)} »</h1><p class="sub">${hits.length?pl(hits.length,'module trouvé','modules trouvés')+'.':'Aucun module ne contient ce mot. Essayez un terme plus court, ou sans accent.'}</p>${hits.slice(0,60).map(([m,n,f,txt])=>{let sn=f>-1?txt.slice(Math.max(0,f-90),f+170):txt.slice(0,200);sn=esc(sn);const re=new RegExp(esc(q.trim()).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');return `<a href="#m-${m.id}"><small>${esc(pname(PM[m.ph]))}, ${esc(m.num)}</small>${esc(m.t)}<p>…${sn.replace(re,x=>'<mark>'+x+'</mark>')}…</p></a>`}).join('')}</div></section>`;
+}
+function route(){
+  const h=location.hash.slice(1);
+  if(h.startsWith('m-')){if(!C){app.innerHTML='<div class="load" id="boot">Chargement du module…</div>';return}return modulePage(h.slice(2))}
+  const ev=h.match(/^eval-(intro|p\d|mc)-(pre|post)$/);if(ev)return evalPage(ev[1],ev[2]);
+  if(PM[h])return phase(h);
+  home();
+  if(h==='phases'||h==='videos')document.getElementById(h+'-list')?.scrollIntoView();
+}
+let tm;$('#q').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>search(e.target.value),220)});
+window.addEventListener('hashchange',()=>{$('#q').value='';route()});
+route();
+(async()=>{
+  try{
+    const r=await fetch('content.json');const rd=r.body.getReader();const parts=[];let got=0;
+    for(;;){const {done:d,value}=await rd.read();if(d)break;parts.push(value);got+=value.length;const b=document.getElementById('boot');if(b)b.textContent='Chargement du contenu… '+Math.round(got/1024)+' Ko';}
+    const txt=new TextDecoder().decode(await new Blob(parts).arrayBuffer());
+    C=JSON.parse(txt);CM=Object.fromEntries(C.map(m=>[m.id,m]));
+    try{QZ=await (await fetch('quiz.json')).json()}catch(e){QZ={}}
+    route();
+    if($('#q').value)search($('#q').value);
+  }catch(e){const b=document.getElementById('boot');if(b)b.textContent='Le contenu n\'a pas pu être chargé. Rechargez la page.';}
+})();
+}
+</script>
+</body>
+</html>
