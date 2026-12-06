@@ -146,6 +146,10 @@ article h1{font-size:clamp(32px,4.4vw,50px);line-height:1.04;margin-bottom:18px}
 .body th,.body td{border-bottom:1px solid var(--line);padding:10px 12px 10px 0;vertical-align:top}
 .body a{color:var(--gold)}
 .tw{overflow-x:auto;margin:1.4em 0}
+.aud{display:flex;flex-direction:column;gap:6px;margin:-.2em 0 1.2em;padding:10px 12px;border-radius:8px;background:var(--mist);font-family:var(--sans)}
+.aud span{font-size:13.5px;font-weight:600;color:var(--soft)}
+.aud audio{width:100%;height:40px}
+
 .mvids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:20px;margin:24px 0 8px}
 .mvids .vc b{font-size:15.5px}
 .mvids .vc p{display:none}
@@ -328,6 +332,7 @@ function modulePage(id){
   </article>
   <nav class="toc" aria-label="Sections du module">${m.secs.length?`<b>Dans ce module</b>`+m.secs.map((s,k)=>`<a href="#" data-s="${id}-s${k+1}">${esc(s.replace(/\*\*/g,''))}</a>`).join(''):''}</nav></div>`;
   window.scrollTo(0,0);
+  for(const [k,us] of Object.entries(m.au||{})){const h=document.getElementById(id+'-s'+k);if(!h)continue;const d=document.createElement('div');d.className='aud';d.innerHTML=us.map((u,j)=>`<span>${us.length>1?`Audio de la leçon, partie ${j+1} sur ${us.length}`:'Audio de la leçon'}</span><audio controls preload="none" src="${esc(u)}"></audio>`).join('');h.after(d)}
   bindQuiz(id);
   $('#mk').onclick=()=>{done.has(id)?done.delete(id):done.add(id);store.set('done',[...done]);const b=$('#mk');b.textContent=done.has(id)?'Lu':'Marquer comme lu';b.classList.toggle('lu',done.has(id));document.querySelector('.side a.on')?.classList.toggle('done',done.has(id))};
   const setfs=()=>{store.set('fs2',fs);document.documentElement.style.setProperty('--fs',fs+'px')};
@@ -354,6 +359,7 @@ function route(){
   if(h==='phases'||h==='videos')document.getElementById(h+'-list')?.scrollIntoView();
 }
 let tm;$('#q').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>search(e.target.value),220)});
+document.addEventListener('play',e=>{if(e.target.tagName==='AUDIO')document.querySelectorAll('audio').forEach(a=>{if(a!==e.target)a.pause()})},true);
 window.addEventListener('hashchange',()=>{$('#q').value='';route()});
 route();
 (async()=>{
